@@ -1,0 +1,69 @@
+[[test]]
+name = "the other ways to write a colour"
+open = "a.css"
+keys = " ah"
+files = { "a.css" = "a { color: #ff8000; }\n" }
+[test.expect]
+list = ["rgb(255 128 0)", "hsl(30 100% 50%)", "oklch(73.19% 0.1858 52.98)"]
+
+[[test]]
+name = "one of them takes its place"
+open = "a.css"
+keys = " ahhsl<Enter>"
+files = { "a.css" = "a { background: rgba(0, 0, 0, .5) }\n" }
+[test.expect]
+text = "a { background: hsl(0 0% 0% / 50%) }\n"
+
+[[test]]
+name = "oklch and back"
+open = "a.css"
+keys = " ah#<Enter>"
+files = { "a.css" = "a { color: oklch(62.8% 0.25768 29.234deg) }\n" }
+[test.expect]
+text = "a { color: #ff0000 }\n"
+
+[[test]]
+name = "the one under the cursor, and names of colours only as values"
+open = "a.css"
+keys = "$F# ah"
+files = { "a.css" = ".red { border: #000 solid #ffffff80 }\n" }
+[test.expect]
+list = ["rgb(255 255 255 / 50.2%)", "hsl(0 0% 100% / 50.2%)", "oklch(100% 0 0 / 50.2%)"]
+
+[[test]]
+name = "no colour"
+open = "a.css"
+keys = " ah"
+files = { "a.css" = ".red { top: 0 }\n" }
+[test.expect]
+message = "There is no colour in this line"
+
+[[test]]
+name = "where a class is used"
+open = "a.css"
+keys = " aj"
+files = { "a.css" = ".card-top {}\n", "a.html" = "<p class=\"card\">\n<p class=\"x card-top\">\n", "b.html" = ".card-top\n" }
+[test.expect]
+file = "a.html"
+cursor = "2:13"
+
+[[test]]
+name = "Stylelint"
+open = "a.css"
+keys = " ak"
+files = { "a.css" = "a { color: #fffff }\n", "node_modules/.bin/stylelint" = "", "package.json" = "{}" }
+[[test.runs]]
+command = "node_modules/.bin/stylelint **/*.{css,scss,less,vue} --formatter json --allow-empty-input"
+code = 2
+err = '[{"source":"a.css","warnings":[{"line":1,"column":12,"endLine":1,"endColumn":18,"rule":"color-no-invalid-hex","severity":"error","text":"Unexpected invalid hex color"}]}]'
+[test.expect]
+message = "1 problem. Space d lists them"
+problems = ["a.css:1: Unexpected invalid hex color"]
+
+[[test]]
+name = "the green that the CSS specification gives as an example"
+open = "a.css"
+keys = " ah"
+files = { "a.css" = "a { color: lime }\n" }
+[test.expect]
+list = ["#00ff00", "rgb(0 255 0)", "hsl(120 100% 50%)", "oklch(86.64% 0.2948 142.5)"]

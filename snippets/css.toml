@@ -1,0 +1,52 @@
+[media]
+about = "from this width on"
+text = '''
+@media (width >= ${1:768px}) {
+    $0
+}'''
+
+[dark]
+about = "in dark mode"
+text = '''
+@media (prefers-color-scheme: dark) {
+    $0
+}'''
+
+[calm]
+about = "without motion"
+text = '''
+@media (prefers-reduced-motion: reduce) {
+    $0
+}'''
+
+[keyf]
+about = "keyframes"
+text = '''
+@keyframes ${1:name} {
+    from {
+        $2
+    }
+    to {
+        $0
+    }
+}'''
+
+[center]
+about = "in the middle, both ways"
+text = '''
+display: grid;
+place-items: center;$0'''
+
+[cols]
+about = "as many columns as fit"
+text = '''
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(${1:16rem}, 1fr));
+gap: ${2:1rem};$0'''
+
+[cut]
+about = "one line that ends with …"
+text = '''
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;$0'''
